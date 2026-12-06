@@ -65,7 +65,7 @@ public class FullBotTest extends LinearOpMode {
             if (driverControls.frontIntakeStart()) {
                 intake.startIntakeFront();
             } else if (driverControls.frontIntakeReverse()){
-                intake.startIntakeFront();
+                intake.reverseIntakeFront();
             } else {
                 intake.stopIntakeFront();
             }

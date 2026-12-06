@@ -7,8 +7,13 @@ import org.firstinspires.ftc.teamcode.Hardware.DrivetrainHardware;
 import com.qualcomm.robotcore.hardware.IMU;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.Types.MotorPowers;
+import org.firstinspires.ftc.teamcode.Utils.MathUtils;
 import org.firstinspires.ftc.teamcode.Utils.MecanumDrivetrainUtils;
 import org.firstinspires.ftc.teamcode.Utils.RobotTelemetry;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
+import com.qualcomm.robotcore.util.Range;
 
 
 public class MecanumDrivetrain {
@@ -21,10 +26,10 @@ public class MecanumDrivetrain {
 
     private final IMU imu;
 
-    //For slow mode
 
     public boolean isSlowMode;
     private double powerScale = DrivetrainConstants.NORMAL_MODE_POWER_SCALE;
+    public boolean isAutoMode;
 
 
 
@@ -46,6 +51,7 @@ public class MecanumDrivetrain {
         setBrakeMode(true);
 
         isSlowMode = false;
+        isAutoMode = false;
 
     }
 
@@ -152,6 +158,194 @@ public class MecanumDrivetrain {
         frontRightMotor.setZeroPowerBehavior(behavior);
         backLeftMotor.setZeroPowerBehavior(behavior);
         backRightMotor.setZeroPowerBehavior(behavior);
+    }
+
+
+
+
+
+
+    //AUTO things
+
+    private void runToPosition(
+            LinearOpMode opMode,
+            int frontLeftTarget,
+            int frontRightTarget,
+            int backLeftTarget,
+            int backRightTarget,
+            double power,
+            double timeoutSeconds
+    ) {
+        isAutoMode = true;
+        DcMotor[] motors = {
+                frontLeftMotor,
+                frontRightMotor,
+                backLeftMotor,
+                backRightMotor
+        };
+
+        int[] targets = {
+                frontLeftTarget,
+                frontRightTarget,
+                backLeftTarget,
+                backRightTarget
+        };
+
+        // Set encoder targets
+        for (int i = 0; i < motors.length; i++) {
+            motors[i].setTargetPosition(targets[i]);
+            motors[i].setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            motors[i].setPower(Math.abs(power));
+        }
+
+        ElapsedTime timer = new ElapsedTime();
+
+        // Wait until motors finish
+        while (opMode.opModeIsActive()
+                && timer.seconds() < timeoutSeconds
+                && (frontLeftMotor.isBusy()
+                || frontRightMotor.isBusy()
+                || backLeftMotor.isBusy()
+                || backRightMotor.isBusy())) {
+
+            opMode.idle();
+        }
+
+        // Stop motors
+        stop();
+
+        // Restore encoder mode
+        for (DcMotor motor : motors) {
+            motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        }
+        isAutoMode = false;
+    }
+
+
+    public void driveDistance(
+            LinearOpMode opMode,
+            double inches,
+            double power
+    ) {
+
+        int ticks = (int) Math.round(
+                inches * DrivetrainConstants.TICKS_PER_INCH
+        );
+
+        runToPosition(
+                opMode,
+
+                frontLeftMotor.getCurrentPosition() + ticks,
+                frontRightMotor.getCurrentPosition() + ticks,
+                backLeftMotor.getCurrentPosition() + ticks,
+                backRightMotor.getCurrentPosition() + ticks,
+
+                power,
+                8.0
+        );
+    }
+
+
+
+    public void strafeDistance(
+            LinearOpMode opMode,
+            double inches,
+            double power
+    ) {
+
+        int ticks = (int) Math.round(
+                inches
+                        * DrivetrainConstants.TICKS_PER_INCH
+                        * DrivetrainConstants.STRAFE_CORRECTION
+        );
+
+        runToPosition(
+                opMode,
+
+                frontLeftMotor.getCurrentPosition() + ticks,
+                frontRightMotor.getCurrentPosition() - ticks,
+                backLeftMotor.getCurrentPosition() - ticks,
+                backRightMotor.getCurrentPosition() + ticks,
+
+                power,
+                8.0
+        );
+    }
+
+
+    public double getHeadingDegrees() {
+        return imu.getRobotYawPitchRollAngles()
+                .getYaw(AngleUnit.DEGREES);
+    }
+
+    private double getHeadingError(double target) {
+
+        double error = target - getHeadingDegrees();
+
+        error = MathUtils.normalizeAngle(error);
+        return error;
+    }
+
+
+    public void turnToHeading(
+            LinearOpMode opMode,
+            double targetHeading,
+            double maxPower
+    ) {
+
+        ElapsedTime timer = new ElapsedTime();
+
+        final double timeoutSeconds = 5.0;
+
+        frontLeftMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        frontRightMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        backLeftMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        backRightMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        try {
+
+            while (opMode.opModeIsActive()
+                    && timer.seconds() < timeoutSeconds) {
+
+                double error = getHeadingError(targetHeading);
+
+                if (Math.abs(error)
+                        <= DrivetrainConstants.HEADING_TOLERANCE) {
+                    break;
+                }
+
+                double turnPower = Range.clip(
+                        error * DrivetrainConstants.HEADING_KP,
+                        -maxPower,
+                        maxPower
+                );
+
+                if (Math.abs(turnPower)
+                        < DrivetrainConstants.MIN_TURN_POWER) {
+                    turnPower = Math.copySign(
+                            DrivetrainConstants.MIN_TURN_POWER,
+                            turnPower
+                    );
+                }
+
+                // Rotate the robot
+                frontLeftMotor.setPower(-turnPower);
+                frontRightMotor.setPower(turnPower);
+                backLeftMotor.setPower(-turnPower);
+                backRightMotor.setPower(turnPower);
+
+                opMode.idle();
+            }
+
+        } finally {
+
+            stop();
+
+            frontLeftMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            frontRightMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            backLeftMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            backRightMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        }
     }
 
 
