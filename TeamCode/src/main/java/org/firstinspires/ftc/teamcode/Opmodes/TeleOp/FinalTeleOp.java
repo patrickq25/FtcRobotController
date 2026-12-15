@@ -63,7 +63,7 @@ public class FinalTeleOp extends LinearOpMode {
             if (driverControls.frontIntakeStart()) {
                 intake.startIntakeFront();
             } else if (driverControls.frontIntakeReverse()){
-                intake.startIntakeFront();
+                intake.reverseIntakeFront();
             } else {
                 intake.stopIntakeFront();
             }
@@ -75,6 +75,7 @@ public class FinalTeleOp extends LinearOpMode {
             } else {
                 intake.stopIntakeBack();
             }
+
 
 
             if (driverControls.toggleOuttake()){

@@ -18,7 +18,7 @@ import com.qualcomm.robotcore.util.Range;
 
 public class MecanumDrivetrain {
 
-    private final DcMotor frontLeftMotor;
+    public final DcMotor frontLeftMotor;
     private final DcMotor frontRightMotor;
     private final DcMotor backLeftMotor;
     private final DcMotor backRightMotor;
@@ -167,7 +167,7 @@ public class MecanumDrivetrain {
 
     //AUTO things
 
-    private void runToPosition(
+    public void runToPosition(
             LinearOpMode opMode,
             int frontLeftTarget,
             int frontRightTarget,
@@ -208,6 +208,8 @@ public class MecanumDrivetrain {
                 || backLeftMotor.isBusy()
                 || backRightMotor.isBusy())) {
 
+            telemetry.add("Ticks", frontLeftTarget);
+            telemetry.update();
             opMode.idle();
         }
 
@@ -231,6 +233,8 @@ public class MecanumDrivetrain {
         int ticks = (int) Math.round(
                 inches * DrivetrainConstants.TICKS_PER_INCH
         );
+
+
 
         runToPosition(
                 opMode,
@@ -259,6 +263,7 @@ public class MecanumDrivetrain {
                         * DrivetrainConstants.STRAFE_CORRECTION
         );
 
+
         runToPosition(
                 opMode,
 
@@ -270,6 +275,8 @@ public class MecanumDrivetrain {
                 power,
                 8.0
         );
+
+
     }
 
 
@@ -292,6 +299,7 @@ public class MecanumDrivetrain {
             double targetHeading,
             double maxPower
     ) {
+        isAutoMode = true;
 
         ElapsedTime timer = new ElapsedTime();
 
@@ -345,6 +353,9 @@ public class MecanumDrivetrain {
             frontRightMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             backLeftMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             backRightMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+            isAutoMode = false;
+
         }
     }
 

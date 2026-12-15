@@ -44,18 +44,8 @@ public class FlowerAutoPosition extends LinearOpMode {
 
         if (isStopRequested()) return;
 
-        // 2. Strafe right 12 inches
-        drivetrain.strafeDistance(this, 12, 0.5);
+        drivetrain.strafeDistance(this, 24, 0.5);
 
-        if (isStopRequested()) return;
-
-        // 3. Turn to 90 degrees
-        drivetrain.turnToHeading(this, 90, 0.4);
-
-        if (isStopRequested()) return;
-
-        // 4. Drive forward another 12 inches
-        drivetrain.driveDistance(this, 12, 0.4);
 
         // Stop robot
         drivetrain.stop();

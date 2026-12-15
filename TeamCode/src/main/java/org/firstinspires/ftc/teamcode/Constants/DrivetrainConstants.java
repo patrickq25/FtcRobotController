@@ -17,16 +17,18 @@ public class DrivetrainConstants {
     //All length units are in inches
 
 
-    public static final double ENCODER_TICKS_PER_REV = 1425.2;
+    public static final int ENCODER_TICKS_PER_REV = 538;
     public static final double WHEEL_DIAMETER = 4.09449;
     public static final double EXTERNAL_GEAR_RATIO = 1;
-    public static final double TICKS_PER_INCH = ENCODER_TICKS_PER_REV/(3.14159*WHEEL_DIAMETER*EXTERNAL_GEAR_RATIO);
+
+    public static final int TICKS_PER_REV = Math.toIntExact(Math.round(ENCODER_TICKS_PER_REV / EXTERNAL_GEAR_RATIO));
+    public static final int TICKS_PER_INCH = Math.toIntExact(Math.round(TICKS_PER_REV / (3.14159 * WHEEL_DIAMETER)));
 
     //Tuning
-    public static final double STRAFE_CORRECTION = 1;
-    public static final double HEADING_TOLERANCE = 5;
-    public static final double HEADING_KP = 0.005;
-    public static final double MIN_TURN_POWER = 0.02;
+    public static final double STRAFE_CORRECTION = 1.37;
+    public static final double HEADING_TOLERANCE = 1;
+    public static final double HEADING_KP = 0.01;
+    public static final double MIN_TURN_POWER = 0.2;
 }
 
 

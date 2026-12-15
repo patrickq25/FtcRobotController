@@ -38,26 +38,29 @@ public class DrivetrainAutoTest extends LinearOpMode {
 
             if (!drivetrain.isAutoMode){
                 if (driverControls.Forward12Inches()){
-                    drivetrain.driveDistance(this, 12, 0.5);
+                    drivetrain.driveDistance(this, 48, 0.5);
                 }
                 if (driverControls.Backward12Inches()){
-                    drivetrain.driveDistance(this, -12, 0.5);
+                    drivetrain.driveDistance(this, -48, 0.5);
                 }
                 if (driverControls.Left12Inches()){
-                    drivetrain.strafeDistance(this, -12, 0.5);
+                    drivetrain.strafeDistance(this, -48, 0.5);
                 }
                 if (driverControls.Right12Inches()){
-                    drivetrain.strafeDistance(this, 12, 0.5);
+                    drivetrain.strafeDistance(this, 48, 0.5);
                 }
                 if (driverControls.TurnTo90()){
                     drivetrain.turnToHeading(this, 90, 0.5);
                 }
                 if (driverControls.TurnTo0()){
-                    drivetrain.driveDistance(this, 0, 0.5);
+                    drivetrain.turnToHeading(this, 0, 0.5);
                 }
             }
 
+            drivetrain.addTelemetry();
+
             robotTelemetry.add("Is Auto Mode", drivetrain.isAutoMode);
+            robotTelemetry.update();
 
 
 
