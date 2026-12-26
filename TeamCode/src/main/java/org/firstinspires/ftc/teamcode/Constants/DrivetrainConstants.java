@@ -12,7 +12,7 @@ public class DrivetrainConstants {
         RobotCentric
     }
 
-    public static final DriveType currentDriveType = DriveType.FieldCentric;
+    public static final DriveType currentDriveType = DriveType.RobotCentric;
 
     //All length units are in inches
 
