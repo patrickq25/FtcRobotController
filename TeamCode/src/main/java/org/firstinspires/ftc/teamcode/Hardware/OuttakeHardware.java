@@ -11,7 +11,6 @@ public class OuttakeHardware {
 
         outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
 
-        outtakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
     }
 }
