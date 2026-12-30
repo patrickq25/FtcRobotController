@@ -231,7 +231,7 @@ public class MecanumDrivetrain {
     ) {
 
         int ticks = (int) Math.round(
-                inches * DrivetrainConstants.TICKS_PER_INCH
+                inches * DrivetrainConstants.TICKS_PER_INCH * DrivetrainConstants.DRIVE_CORRECTION
         );
 
 

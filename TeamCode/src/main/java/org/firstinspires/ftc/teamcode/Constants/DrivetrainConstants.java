@@ -30,6 +30,7 @@ public class DrivetrainConstants {
     public static final int TICKS_PER_INCH = Math.toIntExact(Math.round(TICKS_PER_REV / (3.14159 * WHEEL_DIAMETER)));
 
     //Tuning
+    public static final double DRIVE_CORRECTION = 1;
     public static final double STRAFE_CORRECTION = 1.37;
     public static final double HEADING_TOLERANCE = 1;
     public static final double HEADING_KP = 0.01;

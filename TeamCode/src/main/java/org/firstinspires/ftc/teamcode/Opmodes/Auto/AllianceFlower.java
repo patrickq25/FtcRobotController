@@ -11,8 +11,8 @@ import org.firstinspires.ftc.teamcode.Subsystems.MecanumDrivetrain;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake;
 import org.firstinspires.ftc.teamcode.Utils.RobotTelemetry;
 
-@Autonomous(name = "Flower Position")
-public class AlliancefacingflowerAutoPosition extends LinearOpMode {
+@Autonomous(name = "Alliance Flower")
+public class AllianceFlower extends LinearOpMode {
 
 
     @Override
@@ -35,6 +35,8 @@ public class AlliancefacingflowerAutoPosition extends LinearOpMode {
         robotTelemetry.update();
 
         waitForStart();
+
+        outtake.startOuttake();
 
         if (isStopRequested()) return;
 

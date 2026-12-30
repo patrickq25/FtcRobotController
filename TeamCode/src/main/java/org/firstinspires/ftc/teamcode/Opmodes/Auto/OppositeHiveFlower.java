@@ -11,8 +11,8 @@ import org.firstinspires.ftc.teamcode.Subsystems.MecanumDrivetrain;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake;
 import org.firstinspires.ftc.teamcode.Utils.RobotTelemetry;
 
-@Autonomous(name = "Flower Position")
-public class FlowerAutoPosition extends LinearOpMode {
+@Autonomous(name = "Opposite Hive Flower")
+public class OppositeHiveFlower extends LinearOpMode {
 
 
     @Override
@@ -36,10 +36,11 @@ public class FlowerAutoPosition extends LinearOpMode {
 
         waitForStart();
 
+        outtake.startOuttake();
+
         if (isStopRequested()) return;
 
 
-        // 1. Drive forward 24 inches
         drivetrain.driveDistance(this, -108, 0.5);
 
         if (isStopRequested()) return;
@@ -47,6 +48,11 @@ public class FlowerAutoPosition extends LinearOpMode {
         drivetrain.strafeDistance(this, 24, 0.5);
 
         if (isStopRequested()) return;
+
+
+        //Shoot
+
+        intake.startIntakeBack();
 
         drivetrain.strafeDistance(this, -48, 0.5);
 
