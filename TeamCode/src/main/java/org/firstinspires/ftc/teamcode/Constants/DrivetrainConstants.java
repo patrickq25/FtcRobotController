@@ -4,9 +4,14 @@ package org.firstinspires.ftc.teamcode.Constants;
 import org.opencv.core.Mat;
 
 public class DrivetrainConstants {
+    //Define SLOW mode and NORMAL mode
+    //Do we need an overdrive mode
+    //Like, you know, use rockets
     public static final double SLOW_MODE_POWER_SCALE = 0.4;
     public static final double NORMAL_MODE_POWER_SCALE = 1;
 
+    //FieldCentric - Dimension based on the field
+    //RobotCentric - Dimension based on the robot itself
     public enum DriveType {
         FieldCentric,
         RobotCentric

@@ -16,7 +16,7 @@ public class FinalTeleOpDriverControls {
     }
 
     public double driveY() {
-        return -gamepad1.left_stick_y * 1.1;
+        return gamepad1.left_stick_y * 1.1;
     }
 
     public double turn() {
