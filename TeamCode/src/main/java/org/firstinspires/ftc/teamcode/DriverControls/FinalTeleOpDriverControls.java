@@ -13,7 +13,7 @@ public class FinalTeleOpDriverControls {
     }
 
     public double driveX() {
-        return gamepad1.left_stick_x;
+        return -gamepad1.left_stick_x;
     }
 
     public double driveY() {
