@@ -7,8 +7,17 @@ public class DrivetrainConstants {
     //Define SLOW mode and NORMAL mode
     //Do we need an overdrive mode
     //Like, you know, use rockets
+    //Now we have SLOW mode, Middle mode and Normal mode
     public static final double SLOW_MODE_POWER_SCALE = 0.4;
+
+    public static final double MIDDLE_MODE_POWER_SCALE = 0.67;
     public static final double NORMAL_MODE_POWER_SCALE = 1;
+
+    public enum Powermode {
+        Low,
+        Middle,
+        Normal
+    }
 
     //FieldCentric - Dimension based on the field
     //RobotCentric - Dimension based on the robot itself

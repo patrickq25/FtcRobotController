@@ -7,6 +7,7 @@ import org.firstinspires.ftc.teamcode.DriverControls.MecanumTestDriverControls;
 import org.firstinspires.ftc.teamcode.Hardware.DrivetrainHardware;
 import org.firstinspires.ftc.teamcode.Subsystems.MecanumDrivetrain;
 import org.firstinspires.ftc.teamcode.Utils.RobotTelemetry;
+import org.firstinspires.ftc.teamcode.Constants.DrivetrainConstants;
 
 @TeleOp(name="Mecanum Test", group="LinearOpMode")
 public class MecanumTestOpmode extends LinearOpMode {
@@ -40,12 +41,13 @@ public class MecanumTestOpmode extends LinearOpMode {
             );
 
 
-            drivetrain.setSlowMode(driverControls.slowMode());
-            robotTelemetry.add(
-                    "Slow Mode: ",
+            drivetrain.setPowerMode(
                     driverControls.slowMode()
-
+                            ? DrivetrainConstants.Powermode.Low
+                            : DrivetrainConstants.Powermode.Normal
             );
+
+            robotTelemetry.add("Power Mode: ", drivetrain.powermode);
 
             drivetrain.addTelemetry();
 

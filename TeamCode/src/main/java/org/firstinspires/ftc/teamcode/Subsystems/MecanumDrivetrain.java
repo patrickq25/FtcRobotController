@@ -27,7 +27,7 @@ public class MecanumDrivetrain {
     private final IMU imu;
 
 
-    public boolean isSlowMode;
+    public DrivetrainConstants.Powermode powermode;
     private double powerScale = DrivetrainConstants.NORMAL_MODE_POWER_SCALE;
     public boolean isAutoMode;
 
@@ -47,11 +47,9 @@ public class MecanumDrivetrain {
         this.telemetry = telemetry;
 
         resetHeading();
-        setSlowMode(false);
         setBrakeMode(true);
 
-        isSlowMode = false;
-        isAutoMode = false;
+        setPowerMode(DrivetrainConstants.Powermode.Normal);
 
     }
 
@@ -98,11 +96,34 @@ public class MecanumDrivetrain {
         imu.resetYaw();
     }
 
-    public void setSlowMode(boolean slowMode){
+    public void setPowerMode(DrivetrainConstants.Powermode mode) {
+        powermode = mode;
 
-        isSlowMode = slowMode;
-        if (slowMode) setPowerScale(DrivetrainConstants.SLOW_MODE_POWER_SCALE);
-        else setPowerScale(DrivetrainConstants.NORMAL_MODE_POWER_SCALE);
+        switch (mode) {
+            case Low:
+                setPowerScale(DrivetrainConstants.SLOW_MODE_POWER_SCALE);
+                break;
+            case Middle:
+                setPowerScale(DrivetrainConstants.MIDDLE_MODE_POWER_SCALE);
+                break;
+            case Normal:
+                setPowerScale(DrivetrainConstants.NORMAL_MODE_POWER_SCALE);
+                break;
+        }
+    }
+
+    public void cyclePowerMode() {
+        switch (powermode) {
+            case Low:
+                setPowerMode(DrivetrainConstants.Powermode.Middle);
+                break;
+            case Middle:
+                setPowerMode(DrivetrainConstants.Powermode.Normal);
+                break;
+            case Normal:
+                setPowerMode(DrivetrainConstants.Powermode.Low);
+                break;
+        }
     }
 
     public void stop() {

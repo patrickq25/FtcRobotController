@@ -56,8 +56,8 @@ public class FinalTeleOp extends LinearOpMode {
 
 
 
-            if (driverControls.toggleSlowMode()){
-                drivetrain.setSlowMode(!drivetrain.isSlowMode);
+            if (driverControls.toggleSlowMode()) {
+                drivetrain.cyclePowerMode();
             }
 
             if (driverControls.frontIntakeStart()) {

@@ -24,10 +24,10 @@ public class AutoStrafeDeviationTest extends LinearOpMode{
         waitForStart();
 
         if (isStopRequested()) return;
-        drivetrain.strafeDistance(this, 12, 0.5);
+        drivetrain.strafeDistance(this, 24, 0.5);
 
         if (isStopRequested()) return;
-        drivetrain.strafeDistance(this, -12, 0.5);
+        drivetrain.strafeDistance(this, -24, 0.5);
 
         drivetrain.stop();
     }
