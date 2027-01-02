@@ -84,7 +84,7 @@ public class FullBotTest extends LinearOpMode {
             }
 
             if (driverControls.toggleBallSize()){
-                outtake.setNectarMode(!outtake.shootingNectar);
+                outtake.cyclePowerMode();
             }
 
 

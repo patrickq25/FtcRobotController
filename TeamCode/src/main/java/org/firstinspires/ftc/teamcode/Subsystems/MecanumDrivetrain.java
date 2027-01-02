@@ -148,6 +148,9 @@ public class MecanumDrivetrain {
     }
 
     public void addTelemetry(){
+        telemetry.add("Power Mode", powermode);
+        telemetry.add("Power Scale", powerScale);
+
         telemetry.add(
                 "FL",
                 frontLeftMotor.getPower()
